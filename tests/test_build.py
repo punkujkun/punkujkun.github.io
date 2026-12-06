@@ -62,17 +62,39 @@ class _HtmlInspector(HTMLParser):
             self.stack.pop()
 
 
-def _relative_luminance(hex_color: str) -> float:
-    channels = [int(hex_color[idx : idx + 2], 16) / 255 for idx in (1, 3, 5)]
+def _parse_rgba(color: str) -> tuple[int, int, int, float]:
+    val = color.strip()
+    if val.startswith("#"):
+        return (int(val[1:3], 16), int(val[3:5], 16), int(val[5:7], 16), 1.0)
+    if val.startswith("rgba(") and val.endswith(")"):
+        parts = [p.strip() for p in val[5:-1].split(",")]
+        return (int(parts[0]), int(parts[1]), int(parts[2]), float(parts[3]))
+    raise ValueError(f"Unsupported color format: {color!r}")
+
+
+def _composite_over(fg_rgba: tuple[int, int, int, float], bg_rgb: tuple[int, int, int, float]) -> tuple[int, int, int, float]:
+    fr, fg_c, fb, fa = fg_rgba
+    br, bg_c, bb, _ = bg_rgb
+    return (
+        round(fr * fa + br * (1 - fa)),
+        round(fg_c * fa + bg_c * (1 - fa)),
+        round(fb * fa + bb * (1 - fa)),
+        1.0,
+    )
+
+
+def _relative_luminance(rgb: tuple[int, int, int, float]) -> float:
     linear = [
-        value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
-        for value in channels
+        (ch / 255) / 12.92 if (ch / 255) <= 0.03928 else (((ch / 255) + 0.055) / 1.055) ** 2.4
+        for ch in rgb[:3]
     ]
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
 
-def _contrast_ratio(fg_hex: str, bg_hex: str) -> float:
-    l1, l2 = sorted((_relative_luminance(fg_hex), _relative_luminance(bg_hex)), reverse=True)
+def _contrast_ratio(fg: str, bg: str | tuple[int, int, int, float]) -> float:
+    fg_rgb = _parse_rgba(fg) if isinstance(fg, str) else fg
+    bg_rgb = _parse_rgba(bg) if isinstance(bg, str) else bg
+    l1, l2 = sorted((_relative_luminance(fg_rgb), _relative_luminance(bg_rgb)), reverse=True)
     return (l1 + 0.05) / (l2 + 0.05)
 
 
@@ -137,6 +159,15 @@ class PortfolioBuildTests(unittest.TestCase):
             self.assertIn(".theme-toggle-input:checked ~ .site-shell", css_text)
             self.assertIn("@media (prefers-color-scheme: light)", css_text)
             self.assertIn("@media print", css_text)
+            self.assertRegex(
+                css_text,
+                r"(?s)@media print\s*\{.*html,\s*body\s*\{[^}]*height:\s*auto\s*!important;[^}]*overflow:\s*visible\s*!important;",
+            )
+            self.assertRegex(
+                css_text,
+                r"(?s)@media \(max-width:\s*720px\)\s*\{.*\.site-header\s*\{[^}]*position:\s*static;",
+            )
+            self.assertRegex(css_text, r"(?s)p a,\s*li a\s*\{[^}]*text-decoration:\s*underline;")
             self.assertIn('class="social-icon"', html_text)
             self.assertNotIn("socialIcon", html_text)
             self.assertNotIn("socialIcon", css_text)
@@ -213,14 +244,39 @@ class PortfolioBuildTests(unittest.TestCase):
 
         for theme_name, theme_vars in (("dark", dark_vars), ("light", light_vars)):
             for bg_key in ("--bg-primary", "--bg-surface", "--bg-card"):
-                bg_hex = theme_vars[bg_key]
+                bg_rgb = _parse_rgba(theme_vars[bg_key])
                 for fg_key in ("--text-primary", "--text-secondary", "--text-muted", "--accent"):
-                    ratio = _contrast_ratio(theme_vars[fg_key], bg_hex)
+                    ratio = _contrast_ratio(theme_vars[fg_key], bg_rgb)
                     self.assertGreaterEqual(
                         ratio,
                         4.5,
-                        f"{theme_name} contrast fail: {fg_key} ({theme_vars[fg_key]}) on {bg_key} ({bg_hex}) = {ratio:.2f}",
+                        f"{theme_name} contrast fail: {fg_key} ({theme_vars[fg_key]}) on {bg_key} ({theme_vars[bg_key]}) = {ratio:.2f}",
                     )
+                for tint_key in ("--accent-soft", "--accent-soft-hover", "--btn-secondary-hover-bg"):
+                    composited = _composite_over(_parse_rgba(theme_vars[tint_key]), bg_rgb)
+                    ratio = _contrast_ratio(theme_vars["--accent"], composited)
+                    self.assertGreaterEqual(
+                        ratio,
+                        4.5,
+                        f"{theme_name} composited contrast fail: --accent over {tint_key} on {bg_key} = {ratio:.2f}",
+                    )
+
+            hero_bg = _composite_over(
+                _parse_rgba(theme_vars["--hero-glow-2"]),
+                _composite_over(_parse_rgba(theme_vars["--hero-glow-1"]), _parse_rgba(theme_vars["--bg-primary"])),
+            )
+            hero_pill_bg = _composite_over(
+                _parse_rgba(theme_vars["--accent-soft"]),
+                _composite_over(_parse_rgba(theme_vars["--hero-glow-1"]), _parse_rgba(theme_vars["--bg-primary"])),
+            )
+            self.assertGreaterEqual(_contrast_ratio(theme_vars["--accent"], hero_bg), 4.5, theme_name)
+            self.assertGreaterEqual(_contrast_ratio(theme_vars["--accent"], hero_pill_bg), 4.5, theme_name)
+            for btn_bg_key in ("--accent", "--accent-hover"):
+                self.assertGreaterEqual(
+                    _contrast_ratio(theme_vars["--accent-contrast"], theme_vars[btn_bg_key]),
+                    4.5,
+                    f"{theme_name} button contrast fail on {btn_bg_key}",
+                )
 
     def test_html_escaping_and_unsafe_url_rejection(self) -> None:
         data = json.loads(build.DEFAULT_DATA_PATH.read_text(encoding="utf-8"))

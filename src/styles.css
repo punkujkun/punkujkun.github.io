@@ -38,21 +38,21 @@
   --bg-surface: #eaf0f6;
   --bg-card: #ffffff;
   --bg-card-hover: #f9fbfe;
-  --bg-elevated-card: rgba(255, 255, 255, 0.88);
+  --bg-elevated-card: rgba(255, 255, 255, 0.92);
   --bg-inset: #f1f5f9;
-  --header-bg: rgba(246, 248, 251, 0.88);
-  --hero-glow-1: rgba(15, 118, 110, 0.12);
-  --hero-glow-2: rgba(37, 99, 235, 0.09);
+  --header-bg: rgba(246, 248, 251, 0.94);
+  --hero-glow-1: rgba(12, 98, 91, 0.05);
+  --hero-glow-2: rgba(37, 99, 235, 0.04);
   --grid-line: rgba(15, 23, 42, 0.045);
   --btn-secondary-bg: rgba(15, 23, 42, 0.04);
-  --btn-secondary-hover-bg: rgba(15, 118, 110, 0.08);
+  --btn-secondary-hover-bg: rgba(12, 98, 91, 0.07);
   --tag-muted-bg: rgba(15, 23, 42, 0.05);
-  --accent: #0f766e;
-  --accent-hover: #0d9488;
+  --accent: #0c625b;
+  --accent-hover: #094f49;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(15, 118, 110, 0.1);
-  --accent-soft-hover: rgba(15, 118, 110, 0.18);
-  --accent-border: rgba(15, 118, 110, 0.28);
+  --accent-soft: rgba(12, 98, 91, 0.08);
+  --accent-soft-hover: rgba(12, 98, 91, 0.14);
+  --accent-border: rgba(12, 98, 91, 0.28);
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #566579;
@@ -68,21 +68,21 @@
     --bg-surface: #eaf0f6;
     --bg-card: #ffffff;
     --bg-card-hover: #f9fbfe;
-    --bg-elevated-card: rgba(255, 255, 255, 0.88);
+    --bg-elevated-card: rgba(255, 255, 255, 0.92);
     --bg-inset: #f1f5f9;
-    --header-bg: rgba(246, 248, 251, 0.88);
-    --hero-glow-1: rgba(15, 118, 110, 0.12);
-    --hero-glow-2: rgba(37, 99, 235, 0.09);
+    --header-bg: rgba(246, 248, 251, 0.94);
+    --hero-glow-1: rgba(12, 98, 91, 0.05);
+    --hero-glow-2: rgba(37, 99, 235, 0.04);
     --grid-line: rgba(15, 23, 42, 0.045);
     --btn-secondary-bg: rgba(15, 23, 42, 0.04);
-    --btn-secondary-hover-bg: rgba(15, 118, 110, 0.08);
+    --btn-secondary-hover-bg: rgba(12, 98, 91, 0.07);
     --tag-muted-bg: rgba(15, 23, 42, 0.05);
-    --accent: #0f766e;
-    --accent-hover: #0d9488;
+    --accent: #0c625b;
+    --accent-hover: #094f49;
     --accent-contrast: #ffffff;
-    --accent-soft: rgba(15, 118, 110, 0.1);
-    --accent-soft-hover: rgba(15, 118, 110, 0.18);
-    --accent-border: rgba(15, 118, 110, 0.28);
+    --accent-soft: rgba(12, 98, 91, 0.08);
+    --accent-soft-hover: rgba(12, 98, 91, 0.14);
+    --accent-border: rgba(12, 98, 91, 0.28);
     --text-primary: #0f172a;
     --text-secondary: #334155;
     --text-muted: #566579;
@@ -149,6 +149,13 @@ a {
   color: var(--accent);
   text-decoration: none;
   transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+p a,
+li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
 a:hover,
@@ -980,24 +987,31 @@ summary:focus-visible {
 /* Responsive Adjustments */
 @media (max-width: 720px) {
   html {
-    scroll-padding-top: 116px;
+    scroll-padding-top: 16px;
+  }
+
+  .site-header {
+    position: static;
   }
 
   .header-inner {
+    gap: 0.65rem 1rem;
     justify-content: center;
+    padding: 0.75rem 1rem;
   }
 
   .header-actions {
+    gap: 0.65rem 1rem;
     justify-content: center;
   }
 
   .nav-links {
-    gap: 0.9rem 1.15rem;
+    gap: 0.75rem 1.15rem;
     justify-content: center;
   }
 
   .hero-section {
-    padding-top: 8.5rem;
+    padding-top: 3rem;
   }
 
   .section {
@@ -1101,7 +1115,13 @@ summary:focus-visible {
   }
 
   html,
-  body,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
   .site-shell,
   .section,
   .section-alt,
@@ -1118,6 +1138,7 @@ summary:focus-visible {
   }
 
   .hero-section {
+    overflow: visible !important;
     padding: 0.5rem 0 1rem !important;
   }
 
@@ -1142,7 +1163,7 @@ summary:focus-visible {
   .metric-value,
   .project-badge,
   a {
-    color: #0f766e !important;
+    color: #0c625b !important;
   }
 
   .hero-summary,
