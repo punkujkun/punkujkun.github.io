@@ -4,3 +4,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Optional cooldown before Dependabot opens version-update PRs (see README.md):
+    # cooldown:
+    #   default-days: 7

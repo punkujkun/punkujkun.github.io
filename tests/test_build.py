@@ -167,7 +167,16 @@ class PortfolioBuildTests(unittest.TestCase):
                 css_text,
                 r"(?s)@media \(max-width:\s*720px\)\s*\{.*\.site-header\s*\{[^}]*position:\s*static;",
             )
+            self.assertRegex(
+                css_text,
+                r"(?s)@media \(max-width:\s*720px\)\s*\{.*\.nav-links a\s*\{[^}]*min-height:\s*44px;",
+            )
             self.assertRegex(css_text, r"(?s)p a,\s*li a\s*\{[^}]*text-decoration:\s*underline;")
+
+            deploy_yml = (build.ROOT_DIR / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+            self.assertIn("persist-credentials: false", deploy_yml)
+            dependabot_yml = (build.ROOT_DIR / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+            self.assertIn('package-ecosystem: "github-actions"', dependabot_yml)
             self.assertIn('class="social-icon"', html_text)
             self.assertNotIn("socialIcon", html_text)
             self.assertNotIn("socialIcon", css_text)

@@ -266,28 +266,26 @@ def render_header(site: dict[str, Any]) -> str:
         f'            <span class="brand-badge" aria-hidden="true">{esc(site["initials"])}</span>\n'
         f'            <span>{esc(site["name"])}</span>\n'
         "          </a>\n"
-        '          <div class="header-actions">\n'
-        '            <div class="nav-links">\n'
-        '              <a href="#home">Home</a>\n'
-        '              <a href="#about">About</a>\n'
-        '              <a href="#experience">Experience</a>\n'
-        '              <a href="#portfolio">Projects</a>\n'
-        '              <a href="#footer">Contact</a>\n'
-        "            </div>\n"
-        '            <label for="theme-toggle" class="theme-toggle-btn" title="Switch color theme">\n'
-        '              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
-        '                <circle cx="12" cy="12" r="4"></circle>\n'
-        '                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>\n'
-        "              </svg>\n"
-        '              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
-        '                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>\n'
-        "              </svg>\n"
-        '              <span class="sr-only">Switch to </span>\n'
-        '              <span class="theme-label-light">Light</span>\n'
-        '              <span class="theme-label-dark">Dark</span>\n'
-        '              <span class="sr-only"> theme</span>\n'
-        "            </label>\n"
+        '          <div class="nav-links">\n'
+        '            <a href="#home">Home</a>\n'
+        '            <a href="#about">About</a>\n'
+        '            <a href="#experience">Experience</a>\n'
+        '            <a href="#portfolio">Projects</a>\n'
+        '            <a href="#footer">Contact</a>\n'
         "          </div>\n"
+        '          <label for="theme-toggle" class="theme-toggle-btn" title="Switch color theme">\n'
+        '            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
+        '              <circle cx="12" cy="12" r="4"></circle>\n'
+        '              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>\n'
+        "            </svg>\n"
+        '            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
+        '              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>\n'
+        "            </svg>\n"
+        '            <span class="sr-only">Switch to </span>\n'
+        '            <span class="theme-label-light">Light</span>\n'
+        '            <span class="theme-label-dark">Dark</span>\n'
+        '            <span class="sr-only"> theme</span>\n'
+        "          </label>\n"
         "        </nav>\n"
         "      </header>"
     )

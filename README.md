@@ -1,98 +1,55 @@
-# Pankaj Ojha — Data Engineer Portfolio
+# Pankaj Ojha — Portfolio
 
-Personal portfolio website generated from structured JSON data using Python, HTML, and CSS, and deployed automatically to GitHub Pages.
+Live at <https://punkujkun.github.io>.
 
-- **Live Site:** <https://punkujkun.github.io>
+Static portfolio generated from `data/portfolio.json` using Python 3.10+ (standard library only, no third-party packages), HTML, and CSS. `build.py` validates the JSON, renders `src/templates/index.html` and `src/templates/404.html`, copies `src/styles.css` and `src/images/` (plus `src/files/` if present), generates `robots.txt` and `sitemap.xml`, and outputs everything to `dist/`. Pushing to `main` runs `tests/test_build.py`, builds `dist/`, and deploys via GitHub Actions.
 
----
-
-## How It Works
-
-1. **Content lives in [`data/portfolio.json`](data/portfolio.json):** Profile details, metrics, skills, work history, pipeline stage summaries, projects, and optional links are edited in one JSON file.
-2. **Python builds the static site ([`build.py`](build.py)):** Using only the Python 3 standard library (no third-party `pip` packages or Node dependencies), `build.py` validates the JSON data, populates [`src/templates/index.html`](src/templates/index.html) and [`src/templates/404.html`](src/templates/404.html), copies [`src/styles.css`](src/styles.css) and static assets, generates `robots.txt` and `sitemap.xml`, and outputs the ready-to-host site into `dist/`.
-3. **GitHub Actions publishes it ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):** Every push to `main` runs the automated tests in [`tests/test_build.py`](tests/test_build.py), builds `dist/`, and deploys the artifact to GitHub Pages.
-
----
-
-## Project Structure
+## Layout
 
 ```text
-.
-├── .github/
-│   ├── dependabot.yml       # Weekly dependency update PRs for pinned GitHub Actions
-│   └── workflows/
-│       └── deploy.yml       # Runs tests, builds dist/, and deploys to GitHub Pages
-├── data/
-│   └── portfolio.json       # All editable site content and section data
-├── src/
-│   ├── images/              # Favicon, OpenGraph PNG preview, and social SVG icons
-│   ├── styles.css           # Dark/light theme variables, print styles, responsive layout
-│   └── templates/
-│       ├── 404.html         # Custom GitHub Pages not-found page template
-│       └── index.html       # Main HTML document shell and metadata
-├── tests/
-│   └── test_build.py        # Build, HTML5, link, contrast, escaping, and security tests
-└── build.py                 # Static site generator -> writes dist/ (gitignored)
+.github/
+  dependabot.yml        # Weekly GitHub Actions version checks
+  workflows/deploy.yml  # Test, build, and deploy dist/ to GitHub Pages
+data/portfolio.json     # Site content, experience, projects, links
+src/
+  images/               # Favicon, og-preview.png, social SVGs
+  styles.css            # Dark/light theme variables, responsive layout, print rules
+  templates/            # index.html and 404.html shells
+tests/test_build.py     # Validation, HTML, link, contrast, and build checks
+build.py                # Static site generator -> dist/ (gitignored)
 ```
 
----
-
-## Running & Previewing Locally
-
-Requires **Python 3.10+**:
+## Local commands
 
 ```bash
-# 1. Run build and validation tests
 python3 -m unittest discover -s tests -v
-
-# 2. Generate the static site in dist/
 python3 build.py
-
-# 3. Preview locally in your browser
-python3 -m http.server 8000 --directory dist
+python3 -m http.server 8000 --directory dist   # preview at http://localhost:8000
 ```
 
-Open <http://localhost:8000> to check layout, links, and the dark/light theme toggle before pushing.
+## Updating content and styles
 
----
+Edit `data/portfolio.json` and push to `main` (`dist/` is gitignored and rebuilt in CI):
 
-## How to Update Things Later
+- **Profile, stats, experience, projects:** Edit `site`, `heroMetrics`, `experiences` (multiple `engagements` render side-by-side; `pipelineFlow` renders collapsible stage diagrams), or `projects` (`url` turns the title into a link and adds a view link).
+- **Certifications:** Add `{ "name": "...", "issuer": "...", "year": "...", "url": "..." }` items to `about.certifications` (`url` can be `""`).
+- **Resume PDF:** Put the PDF under `src/files/` (e.g. `src/files/resume.pdf`) and set `site.resumeUrl` to `"files/resume.pdf"`. `build.py` copies `src/files/` to `dist/files/` and adds a hero download button.
+- **Colors, themes, print CSS:** Edit `:root`, `.theme-toggle-input:checked ~ .site-shell`, `@media (prefers-color-scheme: light)`, and `@media print` in `src/styles.css`.
+- **Social card and head tags:** Replace `src/images/og-preview.png` (`1200x630` PNG) or edit `src/templates/index.html`. If you add external fonts, stylesheets, or scripts, update the `Content-Security-Policy` `<meta>` tag in `index.html` (currently locked to `'self'`).
 
-For content updates, you only need to edit [`data/portfolio.json`](data/portfolio.json) and push to `main` (`dist/` is gitignored and built automatically during deployment):
+## Deployment and GitHub settings
 
-* **Update bio, role, contact info, or headline stats:**
-  * Edit `site` (`headlineRole`, `heroSummary`, `location`, `email`, `gitHubUsername`, `linkedInUsername`) and `heroMetrics`.
-* **Update experience or add a new role / client:**
-  * Add or edit entries in `experiences`. Multiple entries under `engagements` automatically render side-by-side inside the company card; optional `pipelineFlow` arrays render collapsible stage diagrams.
-* **Add links to projects or publications:**
-  * Set `"url": "https://..."` on an entry in `projects` to make its heading clickable and show a `"View Project / Publication"` link.
-* **Add certifications:**
-  * Add objects to `about.certifications` in the form `{ "name": "...", "issuer": "...", "year": "...", "url": "..." }`. Leave `url` empty if there is no credential link.
-* **Add a downloadable Resume PDF:**
-  * Create `src/files/` and save your PDF there (for example, `src/files/pankaj_ojha_resume.pdf`).
-  * Set `"resumeUrl": "files/pankaj_ojha_resume.pdf"` under `site` in [`data/portfolio.json`](data/portfolio.json). `build.py` automatically copies `src/files/` into `dist/files/` and renders a **Download Resume** button in the hero section.
-* **Change colors, print layout, or themes:**
-  * Edit the CSS variables at the top of [`src/styles.css`](src/styles.css) under `:root`, `.theme-toggle-input:checked ~ .site-shell`, and `@media (prefers-color-scheme: light)`. Print styling lives in `@media print`.
-* **Update social share preview image:**
-  * Replace [`src/images/og-preview.png`](src/images/og-preview.png) (`1200×630` PNG) and rebuild.
-* **Change metadata, CSP, or page `<head>` tags:**
-  * Edit [`src/templates/index.html`](src/templates/index.html). *(Note: the page includes a strict `Content-Security-Policy` `<meta>` tag allowing only local `'self'` assets—if you ever intentionally add an external stylesheet, font CDN, or script, update that CSP tag too.)*
+Push to `main` (or trigger **Actions -> Build and Deploy Portfolio to GitHub Pages -> Run workflow**).
 
----
+One-time repo settings on GitHub:
+- **Settings -> Pages -> Source:** `GitHub Actions`
+- **Settings -> Environments -> `github-pages`:** allow `main` under deployment branches
 
-## Publishing & GitHub Settings
+### Dependabot cooldown
 
-When pushing changes to `main`:
+`.github/dependabot.yml` checks `github-actions` weekly and has a 7-day release cooldown commented out. Uncomment these lines if you want Dependabot to wait 7 days before opening non-security version-update PRs:
 
-```bash
-git add -A
-git commit -m "Describe your update"
-git push origin main
+```yaml
+    cooldown:
+      default-days: 7
 ```
-
-GitHub Actions automatically runs tests and updates <https://punkujkun.github.io>.
-
-Repository configuration checklist (one-time setup):
-* **Settings -> Pages -> Source:** `GitHub Actions`
-* **Settings -> Environments -> `github-pages` -> Deployment branches and tags:** allow `main`
-* You can also trigger a deployment manually without pushing code via **Actions -> Build and Deploy Portfolio to GitHub Pages -> Run workflow**.
