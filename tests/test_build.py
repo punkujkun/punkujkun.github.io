@@ -62,6 +62,7 @@ class PortfolioBuildTests(unittest.TestCase):
             self.assertIn('http-equiv="Content-Security-Policy"', html_text)
             self.assertIn("default-src 'none'; style-src 'self'", html_text)
             self.assertIn('name="referrer" content="strict-origin-when-cross-origin"', html_text)
+            self.assertIn('<link rel="canonical" href="https://punkujkun.github.io/" />', html_text)
 
             # Verify every local asset reference resolves and every #fragment ID exists.
             ids = set(re.findall(r'\bid="([^"]+)"', html_text))

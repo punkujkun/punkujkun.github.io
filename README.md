@@ -2,7 +2,7 @@
 
 Static developer portfolio built with **zero JavaScript** using a dependency-free Python static site generator (`build.py`), structured JSON content (`data/portfolio.json`), pure HTML5 (`src/templates/index.html`), and CSS3 (`src/styles.css`), deployed to GitHub Pages.
 
-- **Live Site:** <https://punkujkun.github.io/portfolio>
+- **Live Site:** <https://punkujkun.github.io>
 
 ---
 
