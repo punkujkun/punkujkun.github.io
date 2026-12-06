@@ -1,50 +1,22 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
-// https://github.com/devcontainers/images/tree/main/src/javascript-node
 {
-  "name": "JavaScript Portfolio Site with GitHub Codespaces",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "hostRequirements": {
-    "cpus": 4
-  },
-  "waitFor": "onCreateCommand",
-  "updateContentCommand": "npm install",
-  "postCreateCommand": "",
+  "name": "Pankaj Ojha Portfolio (Python SSG)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "python3 build.py",
   "postAttachCommand": {
-    "server": "npm start"
+    "server": "python3 -m http.server 8000 --directory dist"
   },
-
-  // Configure tool-specific properties.
   "customizations": {
-    // Configure properties specific to VS Code.
     "vscode": {
-      // Add the IDs of extensions you want installed when the container is created.
       "extensions": [
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "GitHub.copilot",
-        "ms-vscode.azure-account",
-        "ms-azuretools.vscode-azurestaticwebapps"
-      ],
-      "settings": {
-        "emmet.includeLanguages": {
-          "javascript": "javascriptreact"
-        },
-        "emmet.triggerExpansionOnTab": true
-      }
+        "ms-python.python"
+      ]
     }
   },
-
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/azure-cli:1": {}
-  },
-
   "portsAttributes": {
-    "1234": {
-      "label": "Application",
+    "8000": {
+      "label": "Portfolio Preview",
       "onAutoForward": "openPreview"
     }
   },
-
-  "forwardPorts": [1234]
+  "forwardPorts": [8000]
 }

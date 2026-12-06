@@ -1,24 +1,17 @@
-# Logs
-logs
-*.log
+# Build output
+dist/
 
-# Build files generated from Parcel
-dist
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
 
-# Dependency directories
-node_modules/
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# dotenv environment variables file
-.env
-.env.test
-
-# parcel-bundler cache (https://parceljs.org/)
-.parcel-cache
-
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
+Thumbs.db
+*.log

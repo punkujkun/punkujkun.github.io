@@ -1,0 +1,192 @@
+{
+  "site": {
+    "name": "Pankaj Ojha",
+    "initials": "PO",
+    "role": "Data Engineer",
+    "headlineRole": "Data Engineer · Distributed ETL & AI Data Systems",
+    "location": "Kolkata, India",
+    "email": "pnkjojha4@gmail.com",
+    "gitHubUsername": "punkujkun",
+    "linkedInUsername": "punkujkun",
+    "siteUrl": "https://punkujkun.github.io/portfolio/",
+    "pageTitle": "Pankaj Ojha | Data Engineer",
+    "metaDescription": "Pankaj Ojha — Data Engineer specializing in Apache Spark, PySpark, Scala, Airflow, cloud ETL pipelines (AWS, GCP, Azure), and RAG/LLM data applications.",
+    "heroSummary": "Data Engineer with 2+ years of experience building production ETL pipelines and distributed data platforms across AWS, Google Cloud Platform, and Microsoft Azure—plus RAG and NL2SQL AI systems.",
+    "resumeUrl": ""
+  },
+  "heroMetrics": [
+    {
+      "value": "20M+",
+      "label": "Healthcare provider records/day processed via PySpark & AWS Glue"
+    },
+    {
+      "value": "5M+",
+      "label": "Retail records orchestrated in GCP Medallion BigQuery pipelines"
+    },
+    {
+      "value": "AWS · GCP · Azure",
+      "label": "Production data workflows across all three major clouds"
+    },
+    {
+      "value": "RAG & NL2SQL",
+      "label": "Enterprise semantic search & natural-language SQL systems"
+    }
+  ],
+  "about": {
+    "summary": "Focused on building reliable, observable batch and lakehouse data systems—from high-volume multi-cloud ETL and database migrations to enterprise retrieval pipelines.",
+    "detail": "Skilled in Apache Spark (Scala/PySpark), SQL, Apache Airflow, Databricks, and BigQuery. I design fault-tolerant data architectures across AWS, GCP, and Microsoft Azure—pairing Medallion lakehouse patterns and automated parity validation with AI-powered data applications using LangChain, FAISS, and Retrieval-Augmented Generation (RAG).",
+    "skillGroups": [
+      {
+        "category": "Languages",
+        "items": ["Python", "Scala", "SQL"]
+      },
+      {
+        "category": "Data Engineering",
+        "items": ["Apache Spark (Scala / PySpark)", "Apache Airflow", "Databricks"]
+      },
+      {
+        "category": "Cloud Platforms",
+        "items": [
+          "AWS (Glue, S3, RDS)",
+          "GCP (BigQuery, Cloud Storage)",
+          "Azure (Data Factory, Data Lake Storage Gen2, Cosmos DB)"
+        ]
+      },
+      {
+        "category": "Databases & AI Systems",
+        "items": [
+          "BigQuery",
+          "PostgreSQL",
+          "Oracle RDS",
+          "Azure Cosmos DB",
+          "Amazon DocumentDB",
+          "LangChain & FAISS (RAG)"
+        ]
+      }
+    ],
+    "education": {
+      "institution": "Narula Institute of Technology",
+      "degree": "B.Tech. in Electronics and Communication Engineering",
+      "period": "2019 – 2023",
+      "location": "Kolkata, India"
+    },
+    "certifications": []
+  },
+  "experiences": [
+    {
+      "company": "UST",
+      "role": "Data Engineer",
+      "period": "June 2024 – Present",
+      "location": "Kolkata, India",
+      "engagements": [
+        {
+          "title": "Client: Elevance Health — Find Care",
+          "techStack": [
+            "PySpark",
+            "AWS Glue",
+            "S3",
+            "Oracle RDS",
+            "PostgreSQL",
+            "Amazon DocumentDB"
+          ],
+          "highlights": [
+            "Enhanced production-grade PySpark ETL pipelines processing 20+ million healthcare provider records/day, implementing new business requirements, schema changes, and source-system migrations.",
+            "Developed migration workflows from PostgreSQL and Oracle RDS to Amazon DocumentDB, adding configurable date-based activation logic that preserved data consistency across migrated datasets.",
+            "Built reusable PySpark parity validation utilities to automate reconciliation between legacy and migrated datasets, reducing manual QA effort for the migration team."
+          ],
+          "pipelineFlow": [
+            "Oracle RDS & PostgreSQL",
+            "AWS Glue (PySpark · 20M+/day)",
+            "Amazon S3 & DocumentDB",
+            "PySpark Parity Checks"
+          ]
+        },
+        {
+          "title": "Client: Walmart — Retail Data Platform",
+          "techStack": [
+            "Scala",
+            "Apache Spark",
+            "BigQuery",
+            "Apache Airflow",
+            "Google Cloud Storage"
+          ],
+          "highlights": [
+            "Engineered scalable ETL pipelines following the Medallion Architecture (Bronze, Silver, Gold) to process 5+ million retail records on Google Cloud Platform.",
+            "Built distributed Spark transformation workflows using Scala and Apache Spark across multiple BigQuery layers to support downstream analytics and reporting.",
+            "Implemented incremental loading and Slowly Changing Dimension (SCD Type 2) logic to maintain complete historical lineage while avoiding costly full-table refreshes.",
+            "Developed Apache Airflow DAGs and Mockito-based unit tests for production ETL workflows, strengthening test coverage and pipeline reliability."
+          ],
+          "pipelineFlow": [
+            "Google Cloud Storage",
+            "Bronze & Silver (Spark · Scala)",
+            "SCD Type 2 Incremental Load",
+            "Gold BigQuery · Airflow DAGs"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Nightstar Partners",
+      "role": "Software Engineer",
+      "period": "July 2023 – June 2024",
+      "location": "Kolkata, India",
+      "engagements": [
+        {
+          "techStack": ["C#", "ASP.NET", "Microsoft SQL Server", "SQL"],
+          "highlights": [
+            "Optimized SQL queries and backend logic for ASP.NET applications, improving database query response times.",
+            "Developed and maintained backend features using C#, ASP.NET, and Microsoft SQL Server, and authored technical documentation across the full development lifecycle."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "HighRadius",
+      "role": "Machine Learning Intern",
+      "period": "Jan 2022 – Mar 2022",
+      "location": "Remote",
+      "engagements": [
+        {
+          "techStack": ["Python", "Regression Modeling", "ML Integration"],
+          "highlights": [
+            "Developed and integrated a regression-based ML application for B2B invoice payment prediction into a web tool used by business teams for payment risk analysis."
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "badge": "AI / RAG & NL2SQL",
+      "title": "LLM-Powered Enterprise Data Assistant",
+      "highlights": [
+        "Built a Retrieval-Augmented Generation (RAG) platform enabling semantic search across enterprise datasets, replacing manual keyword-based lookups for internal teams.",
+        "Engineered metadata-driven vector indexing and NL2SQL capabilities using LangChain, FAISS, and locally hosted LLMs to support natural-language querying over structured data."
+      ],
+      "techStack": ["Python", "LangChain", "FAISS", "MySQL", "Local LLMs"],
+      "url": "",
+      "pipelineFlow": [
+        "Metadata & Enterprise Data",
+        "LangChain + FAISS Vectors",
+        "Local LLM Query Router",
+        "Semantic Search & MySQL NL2SQL"
+      ]
+    },
+    {
+      "badge": "Computer Vision · Published (Scopus-Indexed)",
+      "title": "Hand Posture to Text",
+      "highlights": [
+        "Designed a CNN-based hand gesture recognition system classifying seven distinct gesture types from visual input.",
+        "Applied Gaussian Mixture Models (GMM) for hand segmentation and image normalization; published in a Scopus-indexed journal."
+      ],
+      "techStack": ["Python", "CNN", "OpenCV", "Gaussian Mixture Models"],
+      "url": "",
+      "pipelineFlow": [
+        "Visual Gesture Input",
+        "GMM Hand Segmentation",
+        "Image Normalization",
+        "CNN Classifier (7 Gestures)"
+      ]
+    }
+  ]
+}

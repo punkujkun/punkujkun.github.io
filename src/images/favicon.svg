@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PO monogram">
+  <rect width="64" height="64" rx="14" fill="#12121a" />
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#4ecca3" stroke-opacity="0.45" stroke-width="2" />
+  <text
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#4ecca3"
+    font-family="system-ui, Arial, sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="1"
+  >PO</text>
+</svg>
