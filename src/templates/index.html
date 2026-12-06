@@ -8,13 +8,14 @@
       content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#12121a" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12121a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fb" />
     <meta name="description" content="{{meta_description}}" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{{page_title}}" />
     <meta property="og:description" content="{{meta_description}}" />
 {{canonical_tags}}
-    <meta name="twitter:card" content="summary" />
+{{social_image_tags}}
     <meta name="twitter:title" content="{{page_title}}" />
     <meta name="twitter:description" content="{{meta_description}}" />
     <title>{{page_title}}</title>
@@ -27,7 +28,6 @@
       type="checkbox"
       id="theme-toggle"
       class="theme-toggle-input"
-      aria-label="Toggle light theme"
     />
     <div class="site-shell">
 {{header_html}}

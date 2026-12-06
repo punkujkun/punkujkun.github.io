@@ -55,10 +55,71 @@
   --accent-border: rgba(15, 118, 110, 0.28);
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #566579;
   --border-subtle: rgba(15, 23, 42, 0.1);
   --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
   --icon-filter: brightness(0) saturate(100%) opacity(0.78);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg-primary: #f6f8fb;
+    --bg-surface: #eaf0f6;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f9fbfe;
+    --bg-elevated-card: rgba(255, 255, 255, 0.88);
+    --bg-inset: #f1f5f9;
+    --header-bg: rgba(246, 248, 251, 0.88);
+    --hero-glow-1: rgba(15, 118, 110, 0.12);
+    --hero-glow-2: rgba(37, 99, 235, 0.09);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --btn-secondary-bg: rgba(15, 23, 42, 0.04);
+    --btn-secondary-hover-bg: rgba(15, 118, 110, 0.08);
+    --tag-muted-bg: rgba(15, 23, 42, 0.05);
+    --accent: #0f766e;
+    --accent-hover: #0d9488;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(15, 118, 110, 0.1);
+    --accent-soft-hover: rgba(15, 118, 110, 0.18);
+    --accent-border: rgba(15, 118, 110, 0.28);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #566579;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --icon-filter: brightness(0) saturate(100%) opacity(0.78);
+  }
+
+  :root:has(#theme-toggle:checked),
+  .theme-toggle-input:checked ~ .site-shell {
+    color-scheme: dark;
+    --bg-primary: #12121a;
+    --bg-surface: #1b1b2b;
+    --bg-card: #242438;
+    --bg-card-hover: #2c2c44;
+    --bg-elevated-card: rgba(36, 36, 56, 0.72);
+    --bg-inset: rgba(18, 18, 26, 0.48);
+    --header-bg: rgba(18, 18, 26, 0.86);
+    --hero-glow-1: rgba(78, 204, 163, 0.14);
+    --hero-glow-2: rgba(78, 120, 204, 0.12);
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --btn-secondary-bg: rgba(255, 255, 255, 0.04);
+    --btn-secondary-hover-bg: rgba(255, 255, 255, 0.08);
+    --tag-muted-bg: rgba(255, 255, 255, 0.05);
+    --accent: #4ecca3;
+    --accent-hover: #63dbb3;
+    --accent-contrast: #0e1717;
+    --accent-soft: rgba(78, 204, 163, 0.12);
+    --accent-soft-hover: rgba(78, 204, 163, 0.22);
+    --accent-border: rgba(78, 204, 163, 0.28);
+    --text-primary: #eef2f6;
+    --text-secondary: #b4becb;
+    --text-muted: #8a95a5;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --icon-filter: none;
+  }
 }
 
 *,
@@ -118,6 +179,18 @@ summary:focus-visible {
   left: 0.75rem;
 }
 
+.sr-only {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 /* Visually hidden fixed checkbox prevents scroll jump when toggling mid-page */
 .theme-toggle-input {
   height: 1px;
@@ -159,6 +232,28 @@ summary:focus-visible {
 .theme-toggle-input:checked ~ .site-shell .theme-label-dark,
 .theme-toggle-input:checked ~ .site-shell .theme-icon-moon {
   display: inline-block;
+}
+
+@media (prefers-color-scheme: light) {
+  .theme-label-light,
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-label-dark,
+  .theme-icon-moon {
+    display: inline-block;
+  }
+
+  .theme-toggle-input:checked ~ .site-shell .theme-label-dark,
+  .theme-toggle-input:checked ~ .site-shell .theme-icon-moon {
+    display: none;
+  }
+
+  .theme-toggle-input:checked ~ .site-shell .theme-label-light,
+  .theme-toggle-input:checked ~ .site-shell .theme-icon-sun {
+    display: inline-block;
+  }
 }
 
 #main {
@@ -955,5 +1050,118 @@ summary:focus-visible {
   .social-link:hover,
   .scroll-indicator:hover {
     transform: none;
+  }
+}
+
+.error-page {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+}
+
+.error-card {
+  max-width: 540px;
+  text-align: center;
+  width: 100%;
+}
+
+.error-code {
+  color: var(--accent);
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 0.75rem;
+}
+
+.error-title {
+  color: var(--text-primary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.error-copy {
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0 0 1.75rem;
+}
+
+@media print {
+  .site-header,
+  .skip-link,
+  .hero-grid-overlay,
+  .hero-actions,
+  .scroll-indicator,
+  .flow-summary,
+  .projects-cta,
+  .social-links {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .site-shell,
+  .section,
+  .section-alt,
+  .hero-section,
+  .site-footer {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+
+  .section {
+    padding: 1.25rem 0 !important;
+  }
+
+  .hero-section {
+    padding: 0.5rem 0 1rem !important;
+  }
+
+  .hero-pill,
+  .card,
+  .metric-card,
+  .skill-group,
+  .engagement-box,
+  .flow-steps,
+  .flow-node,
+  .tag {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+
+  .hero-role,
+  .section-eyebrow,
+  .skill-group-title,
+  .experience-company,
+  .metric-value,
+  .project-badge,
+  a {
+    color: #0f766e !important;
+  }
+
+  .hero-summary,
+  .section-subtitle,
+  .about-copy,
+  .bullet-list,
+  .metric-label,
+  .education-degree,
+  .education-meta,
+  .experience-meta,
+  .footer-copy,
+  .footer-meta {
+    color: #334155 !important;
+  }
+
+  .card,
+  .engagement-box,
+  .metric-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

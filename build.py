@@ -4,19 +4,20 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import date
 import html
 import json
 from pathlib import Path
 import re
 import shutil
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 
 ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA_PATH = ROOT_DIR / "data" / "portfolio.json"
 DEFAULT_TEMPLATE_PATH = ROOT_DIR / "src" / "templates" / "index.html"
+DEFAULT_404_TEMPLATE_PATH = ROOT_DIR / "src" / "templates" / "404.html"
 DEFAULT_STYLES_PATH = ROOT_DIR / "src" / "styles.css"
 DEFAULT_IMAGES_DIR = ROOT_DIR / "src" / "images"
 DEFAULT_FILES_DIR = ROOT_DIR / "src" / "files"
@@ -273,7 +274,7 @@ def render_header(site: dict[str, Any]) -> str:
         '              <a href="#portfolio">Projects</a>\n'
         '              <a href="#footer">Contact</a>\n'
         "            </div>\n"
-        '            <label for="theme-toggle" class="theme-toggle-btn" title="Switch between dark and light theme">\n'
+        '            <label for="theme-toggle" class="theme-toggle-btn" title="Switch color theme">\n'
         '              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
         '                <circle cx="12" cy="12" r="4"></circle>\n'
         '                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>\n'
@@ -281,8 +282,10 @@ def render_header(site: dict[str, Any]) -> str:
         '              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
         '                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>\n'
         "              </svg>\n"
+        '              <span class="sr-only">Switch to </span>\n'
         '              <span class="theme-label-light">Light</span>\n'
         '              <span class="theme-label-dark">Dark</span>\n'
+        '              <span class="sr-only"> theme</span>\n'
         "            </label>\n"
         "          </div>\n"
         "        </nav>\n"
@@ -532,8 +535,8 @@ def render_projects(site: dict[str, Any], projects: list[dict[str, Any]]) -> str
     )
 
 
-def render_footer(site: dict[str, Any], year: int) -> str:
-    """Render footer contact links, social icons, and build-time copyright year."""
+def render_footer(site: dict[str, Any]) -> str:
+    """Render footer contact links and social profiles."""
     email = site.get("email", "").strip()
     github_username = site.get("gitHubUsername", "").strip()
     linkedin_username = site.get("linkedInUsername", "").strip()
@@ -579,17 +582,50 @@ def render_footer(site: dict[str, Any], year: int) -> str:
         '          <div class="social-links">\n'
         + "\n".join(social_items)
         + "\n          </div>\n"
-        f'          <p class="footer-meta">&copy; {year} {esc(name)} · {esc(location)}</p>\n'
+        f'          <p class="footer-meta">&copy; {esc(name)} · {esc(location)}</p>\n'
         "        </div>\n"
         "      </footer>"
     )
 
 
-def render_document(template_text: str, data: dict[str, Any], *, year: int | None = None) -> str:
+def render_social_image_tags(site: dict[str, Any], canonical: str, *, include_og_image: bool) -> str:
+    """Render OpenGraph and Twitter image card tags when a PNG preview image exists."""
+    if not include_og_image:
+        return '    <meta name="twitter:card" content="summary" />'
+
+    image_url = urljoin(canonical, "images/og-preview.png") if canonical else "images/og-preview.png"
+    image_alt = f"{site['name']} — {site['headlineRole']}"
+    return (
+        f'    <meta property="og:image" content="{esc(image_url)}" />\n'
+        '    <meta property="og:image:width" content="1200" />\n'
+        '    <meta property="og:image:height" content="630" />\n'
+        f'    <meta property="og:image:alt" content="{esc(image_alt)}" />\n'
+        '    <meta name="twitter:card" content="summary_large_image" />\n'
+        f'    <meta name="twitter:image" content="{esc(image_url)}" />'
+    )
+
+
+def apply_template(template_text: str, context: dict[str, str]) -> str:
+    """Substitute single-pass {{placeholder}} markers using validated context values."""
+
+    def replace_marker(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key not in context:
+            raise KeyError(f"Unknown template placeholder {{{{{key}}}}}")
+        return context[key]
+
+    return PLACEHOLDER_PATTERN.sub(replace_marker, template_text)
+
+
+def render_document(
+    template_text: str,
+    data: dict[str, Any],
+    *,
+    include_og_image: bool = True,
+) -> str:
     """Assemble the complete static index.html document from structured data and template."""
     validate_portfolio_data(data)
     site = data["site"]
-    render_year = year if year is not None else datetime.now().year
     canonical = safe_url(site.get("siteUrl", ""))
     canonical_tags = (
         f'    <link rel="canonical" href="{esc(canonical)}" />\n'
@@ -602,38 +638,78 @@ def render_document(template_text: str, data: dict[str, Any], *, year: int | Non
         "page_title": esc(site.get("pageTitle") or f"{site['name']} | {site['role']}"),
         "meta_description": esc(site.get("metaDescription") or site["heroSummary"]),
         "canonical_tags": canonical_tags,
+        "social_image_tags": render_social_image_tags(
+            site, canonical, include_og_image=include_og_image
+        ),
         "header_html": render_header(site),
         "hero_html": render_hero(site, data["heroMetrics"]),
         "about_html": render_about(data["about"]),
         "experience_html": render_experience(data["experiences"]),
         "projects_html": render_projects(site, data["projects"]),
-        "footer_html": render_footer(site, render_year),
+        "footer_html": render_footer(site),
     }
+    return apply_template(template_text, context)
 
-    def replace_marker(match: re.Match[str]) -> str:
-        key = match.group(1)
-        if key not in context:
-            raise KeyError(f"Unknown template placeholder {{{{{key}}}}}")
-        return context[key]
 
-    return PLACEHOLDER_PATTERN.sub(replace_marker, template_text)
+def resolve_site_base_path(site_url: str) -> str:
+    """Return normalized trailing-slash base path (e.g. '/' or '/portfolio/') for 404 assets."""
+    if not site_url:
+        return "/"
+    path = urlparse(site_url).path or "/"
+    if not path.startswith("/"):
+        path = f"/{path}"
+    return path if path.endswith("/") else f"{path}/"
+
+
+def render_404_document(template_text: str, data: dict[str, Any]) -> str:
+    """Render the static 404 error page for GitHub Pages."""
+    site = data["site"]
+    context = {
+        "site_name": esc(site["name"]),
+        "base_path": esc(resolve_site_base_path(safe_url(site.get("siteUrl", "")))),
+    }
+    return apply_template(template_text, context)
+
+
+def build_robots_txt(site_url: str) -> str:
+    """Generate robots.txt pointing crawlers to sitemap.xml when siteUrl is configured."""
+    lines = ["User-agent: *", "Allow: /"]
+    if site_url:
+        lines.append(f"Sitemap: {urljoin(site_url, 'sitemap.xml')}")
+    return "\n".join(lines) + "\n"
+
+
+def build_sitemap_xml(site_url: str, *, build_date: str | None = None) -> str:
+    """Generate sitemap.xml for the deployed site URL."""
+    lastmod = build_date or date.today().isoformat()
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{esc(site_url)}</loc>\n"
+        f"    <lastmod>{esc(lastmod)}</lastmod>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
 
 
 def build_site(
     *,
     data_path: Path = DEFAULT_DATA_PATH,
     template_path: Path = DEFAULT_TEMPLATE_PATH,
+    error_template_path: Path = DEFAULT_404_TEMPLATE_PATH,
     styles_path: Path = DEFAULT_STYLES_PATH,
     images_dir: Path = DEFAULT_IMAGES_DIR,
     files_dir: Path = DEFAULT_FILES_DIR,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
-    year: int | None = None,
+    build_date: str | None = None,
 ) -> Path:
     """Build static portfolio assets cleanly into output_dir."""
     safe_output_dir = validate_output_dir(output_dir)
     data = json.loads(data_path.read_text(encoding="utf-8"))
     template_text = template_path.read_text(encoding="utf-8")
-    rendered_html = render_document(template_text, data, year=year)
+    has_og_image = (images_dir / "og-preview.png").is_file()
+    rendered_html = render_document(template_text, data, include_og_image=has_og_image)
 
     if safe_output_dir.exists():
         shutil.rmtree(safe_output_dir)
@@ -642,6 +718,17 @@ def build_site(
     (safe_output_dir / "index.html").write_text(rendered_html, encoding="utf-8")
     (safe_output_dir / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy2(styles_path, safe_output_dir / "styles.css")
+
+    if error_template_path.is_file():
+        error_html = render_404_document(error_template_path.read_text(encoding="utf-8"), data)
+        (safe_output_dir / "404.html").write_text(error_html, encoding="utf-8")
+
+    site_url = safe_url(data["site"].get("siteUrl", ""))
+    (safe_output_dir / "robots.txt").write_text(build_robots_txt(site_url), encoding="utf-8")
+    if site_url:
+        (safe_output_dir / "sitemap.xml").write_text(
+            build_sitemap_xml(site_url, build_date=build_date), encoding="utf-8"
+        )
 
     if images_dir.exists():
         shutil.copytree(images_dir, safe_output_dir / "images")
