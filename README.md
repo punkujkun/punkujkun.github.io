@@ -1,6 +1,10 @@
 # Pankaj Ojha — Portfolio
 
-Live at <https://punkujkun.github.io>.
+Personal portfolio of a Data Engineer building production Spark ETL, multi-cloud data platforms (AWS, GCP, Azure), and RAG/NL2SQL systems. Live at <https://punkujkun.github.io>.
+
+The site itself is a small, tested, zero-dependency Python static site generator: JSON content in, HTML/CSS out, deployed by GitHub Actions with no JavaScript shipped to the browser.
+
+## How it works
 
 Static portfolio generated from `data/portfolio.json` using Python 3.10+ (standard library only, no third-party packages), HTML, and CSS. `build.py` validates the JSON, renders `src/templates/index.html` and `src/templates/404.html`, copies `src/styles.css` and `src/images/` (plus `src/files/` if present), generates `robots.txt` and `sitemap.xml`, and outputs everything to `dist/`. Pushing to `main` runs `tests/test_build.py`, builds `dist/`, and deploys via GitHub Actions.
 
