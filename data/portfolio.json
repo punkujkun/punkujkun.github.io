@@ -181,7 +181,7 @@
         "Applied Gaussian Mixture Models (GMM) for hand segmentation and image normalization; published in a Scopus-indexed journal."
       ],
       "techStack": ["Python", "CNN", "OpenCV", "Gaussian Mixture Models"],
-      "url": "",
+      "url": "https://journalppw.com/index.php/jpsp/article/view/4265",
       "pipelineFlow": [
         "Visual Gesture Input",
         "GMM Hand Segmentation",
