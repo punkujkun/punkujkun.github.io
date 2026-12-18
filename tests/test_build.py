@@ -121,6 +121,10 @@ class PortfolioBuildTests(unittest.TestCase):
             ):
                 self.assertTrue((out_dir / expected_file).is_file(), f"Missing {expected_file}")
 
+            resume_url = json.loads(build.DEFAULT_DATA_PATH.read_text(encoding="utf-8"))["site"]["resumeUrl"]
+            if resume_url and "://" not in resume_url:
+                self.assertTrue((out_dir / resume_url).is_file(), f"resumeUrl points to missing {resume_url}")
+
             html_text = (out_dir / "index.html").read_text(encoding="utf-8")
             error_html = (out_dir / "404.html").read_text(encoding="utf-8")
             robots_text = (out_dir / "robots.txt").read_text(encoding="utf-8")
