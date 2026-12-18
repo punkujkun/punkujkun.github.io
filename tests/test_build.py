@@ -341,6 +341,31 @@ class PortfolioBuildTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build.build_site(output_dir=unsafe_dir)
 
+    def test_years_of_experience_is_computed_from_career_start(self) -> None:
+        from datetime import date
+
+        self.assertEqual(build.years_of_experience("2023-07", date(2026, 6, 30)), 2)
+        self.assertEqual(build.years_of_experience("2023-07", date(2026, 7, 1)), 3)
+        self.assertEqual(build.years_of_experience("2030-01", date(2026, 1, 1)), 0)
+
+        data = json.loads(build.DEFAULT_DATA_PATH.read_text(encoding="utf-8"))
+        template = build.DEFAULT_TEMPLATE_PATH.read_text(encoding="utf-8")
+        rendered = build.render_document(template, data)
+        self.assertNotIn(build.YEARS_TOKEN, rendered)
+
+        for bad_start in ("2023-13", "July 2023", "2023-7"):
+            with self.subTest(bad_start=bad_start):
+                bad = copy.deepcopy(data)
+                bad["site"]["careerStart"] = bad_start
+                with self.assertRaises(ValueError):
+                    build.render_document(template, bad)
+
+        missing = copy.deepcopy(data)
+        missing["site"]["heroSummary"] = f"{build.YEARS_TOKEN} years"
+        del missing["site"]["careerStart"]
+        with self.assertRaises(ValueError):
+            build.render_document(template, missing)
+
     def test_optional_resume_certifications_and_project_links_render(self) -> None:
         data = json.loads(build.DEFAULT_DATA_PATH.read_text(encoding="utf-8"))
         enhanced = copy.deepcopy(data)

@@ -32,6 +32,7 @@ python3 -m http.server 8000 --directory dist   # preview at http://localhost:800
 Edit `data/portfolio.json` and push to `main` (`dist/` is gitignored and rebuilt in CI):
 
 - **Profile, stats, experience, projects:** Edit `site`, `heroMetrics`, `experiences` (multiple `engagements` render side-by-side; `pipelineFlow` renders collapsible stage diagrams), or `projects` (`url` turns the title into a link and adds a view link).
+- **Years of experience:** Write `{yearsExperience}` in `site.heroSummary` or `site.metaDescription`; it renders as e.g. `3+`, computed from `site.careerStart` (`YYYY-MM`). The workflow rebuilds monthly so the number stays current.
 - **Certifications:** Add `{ "name": "...", "issuer": "...", "year": "...", "url": "..." }` items to `about.certifications` (`url` can be `""`).
 - **Resume PDF:** Put the PDF under `src/files/` (e.g. `src/files/resume.pdf`) and set `site.resumeUrl` to `"files/resume.pdf"`. `build.py` copies `src/files/` to `dist/files/` and adds a hero download button.
 - **Colors, themes, print CSS:** Edit `:root`, `.theme-toggle-input:checked ~ .site-shell`, `@media (prefers-color-scheme: light)`, and `@media print` in `src/styles.css`.

@@ -11,7 +11,8 @@
     "siteUrl": "https://punkujkun.github.io/",
     "pageTitle": "Pankaj Ojha | Data Engineer",
     "metaDescription": "Pankaj Ojha — Data Engineer specializing in Apache Spark, PySpark, Scala, Airflow, cloud ETL pipelines (AWS, GCP, Azure), and RAG/LLM data applications.",
-    "heroSummary": "Data Engineer with 2+ years of experience building production ETL pipelines and distributed data platforms across AWS, Google Cloud Platform, and Microsoft Azure—plus RAG and NL2SQL AI systems.",
+    "careerStart": "2023-07",
+    "heroSummary": "Data Engineer with {yearsExperience} years of experience building production ETL pipelines and distributed data platforms across AWS, Google Cloud Platform, and Microsoft Azure—plus RAG and NL2SQL AI systems.",
     "resumeUrl": ""
   },
   "heroMetrics": [

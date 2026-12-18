@@ -34,6 +34,8 @@ PLACEHOLDER_PATTERN = re.compile(r"\{\{([a-z0-9_]+)\}\}")
 SAFE_URL_SCHEMES = {"http", "https"}
 HANDLE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 EMAIL_PATTERN = re.compile(r"^[^@\s<>?/\\]+@[^@\s<>?/\\]+\.[^@\s<>?/\\]+$")
+MONTH_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+YEARS_TOKEN = "{yearsExperience}"
 
 
 def esc(value: Any) -> str:
@@ -128,6 +130,21 @@ def validate_handle(raw_handle: Any, context: str) -> None:
         raise ValueError(f"Invalid handle format in {context}: {raw_handle!r}")
 
 
+def years_of_experience(career_start: str, today: date | None = None) -> int:
+    """Return whole years elapsed since a YYYY-MM career start month."""
+    start_year, start_month = (int(part) for part in career_start.split("-"))
+    today = today or date.today()
+    months = (today.year - start_year) * 12 + today.month - start_month
+    return max(months // 12, 0)
+
+
+def fill_site_tokens(text: str, site: dict[str, Any], today: date | None = None) -> str:
+    """Replace {yearsExperience} with e.g. '3+' computed from site.careerStart."""
+    if YEARS_TOKEN not in text:
+        return text
+    return text.replace(YEARS_TOKEN, f"{years_of_experience(site['careerStart'], today)}+")
+
+
 def validate_portfolio_data(data: dict[str, Any]) -> None:
     """Perform structural and format validation of portfolio JSON input before rendering."""
     require_keys(data, ["site", "heroMetrics", "about", "experiences", "projects"], "root")
@@ -144,6 +161,11 @@ def validate_portfolio_data(data: dict[str, Any]) -> None:
     for opt_url in ("siteUrl", "resumeUrl"):
         if opt_url in site and site[opt_url] is not None:
             safe_url(require_str_field(site, opt_url, "site", allow_empty=True))
+    if "careerStart" in site and not MONTH_PATTERN.fullmatch(str(site["careerStart"])):
+        raise ValueError(f"Expected YYYY-MM for site.careerStart: {site['careerStart']!r}")
+    for field in ("heroSummary", "metaDescription"):
+        if YEARS_TOKEN in site.get(field, "") and "careerStart" not in site:
+            raise ValueError(f"site.{field} uses {YEARS_TOKEN} but site.careerStart is missing")
 
     if not isinstance(data["heroMetrics"], list):
         raise ValueError("Expected list for heroMetrics")
@@ -321,7 +343,7 @@ def render_hero(site: dict[str, Any], metrics: list[dict[str, Any]]) -> str:
         "          </div>\n"
         f'          <h1 class="hero-title">{esc(site["name"])}</h1>\n'
         f'          <p class="hero-role">{esc(site["headlineRole"])}</p>\n'
-        f'          <p class="hero-summary">{esc(site["heroSummary"])}</p>\n'
+        f'          <p class="hero-summary">{esc(fill_site_tokens(site["heroSummary"], site))}</p>\n'
         '          <div class="hero-actions">\n'
         '            <a class="btn btn-primary" href="#experience">View Experience</a>\n'
         '            <a class="btn btn-secondary" href="#portfolio">Explore Projects</a>\n'
@@ -633,7 +655,9 @@ def render_document(
 
     context = {
         "page_title": esc(site.get("pageTitle") or f"{site['name']} | {site['role']}"),
-        "meta_description": esc(site.get("metaDescription") or site["heroSummary"]),
+        "meta_description": esc(
+            fill_site_tokens(site.get("metaDescription") or site["heroSummary"], site)
+        ),
         "canonical_tags": canonical_tags,
         "social_image_tags": render_social_image_tags(
             site, canonical, include_og_image=include_og_image
