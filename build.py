@@ -164,7 +164,7 @@ def validate_portfolio_data(data: dict[str, Any]) -> None:
     if "careerStart" in site and not MONTH_PATTERN.fullmatch(str(site["careerStart"])):
         raise ValueError(f"Expected YYYY-MM for site.careerStart: {site['careerStart']!r}")
     for field in ("heroSummary", "metaDescription"):
-        if YEARS_TOKEN in site.get(field, "") and "careerStart" not in site:
+        if YEARS_TOKEN in (site.get(field) or "") and "careerStart" not in site:
             raise ValueError(f"site.{field} uses {YEARS_TOKEN} but site.careerStart is missing")
 
     if not isinstance(data["heroMetrics"], list):
