@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    # Monthly rebuild so {yearsExperience} rolls over without a manual push
+    - cron: "0 3 1 * *"
 
 permissions: {}
 
