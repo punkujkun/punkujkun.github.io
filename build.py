@@ -28,7 +28,6 @@ PROTECTED_OUTPUT_DIRS = (
     ROOT_DIR / "tests",
     ROOT_DIR / ".git",
     ROOT_DIR / ".github",
-    ROOT_DIR / ".devcontainer",
 )
 
 PLACEHOLDER_PATTERN = re.compile(r"\{\{([a-z0-9_]+)\}\}")
